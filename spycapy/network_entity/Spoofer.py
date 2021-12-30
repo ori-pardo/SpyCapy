@@ -1,4 +1,4 @@
-from builtins import function
+
 
 from scapy import all as scapy
 from scapy.interfaces import NetworkInterface
@@ -87,6 +87,6 @@ class Spoofer(ARPCachingNetworkEntity):
         scapy.sendp(forwarded_packet, iface=self.interface)
 
     @property
-    def _mangle_filters(self) -> list[function]:
+    def _mangle_filters(self):
         """A list of functions that gets Packet and return Packet."""
         return []
