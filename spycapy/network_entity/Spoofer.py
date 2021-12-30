@@ -5,7 +5,7 @@ from scapy.interfaces import NetworkInterface
 from scapy.packet import Packet
 from scapy.route import Route
 
-from ARPCachingNetworkEntity import ARPCachingNetworkEntity
+from network_entity.ARPCachingNetworkEntity import ARPCachingNetworkEntity
 from common.filters import ARP_REQUEST_BPF
 from common.types import IPAddress, ARPCache, MACAddress
 

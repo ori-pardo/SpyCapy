@@ -1,4 +1,4 @@
-from Spoofer import Spoofer
+from network_entity.Spoofer import Spoofer
 
 
 def main():
