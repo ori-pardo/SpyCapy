@@ -148,7 +148,7 @@ class Spoofer(ActiveNetworkEntity, ABC):
             target_mac=arp_layer.hwsrc,
             spoofed_mac=self.__mapper.resolve_ip_address(arp_layer.pdst) if is_cleanup else None
         )
-        scapy.sendp(response, iface=self.interface, count=1 if is_cleanup else 10, verbose=False)
+        scapy.sendp(response, iface=self.interface, count=4 if is_cleanup else 10, verbose=False)
         logger.warning(f"Respoofed {arp_layer.pdst} to {arp_layer.psrc}")
 
     @property
