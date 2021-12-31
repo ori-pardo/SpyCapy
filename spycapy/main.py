@@ -1,6 +1,6 @@
 from argparse import ArgumentParser
 
-from Spoofer import Spoofer
+from network_entity.Spoofer import Spoofer
 
 
 def parse_args():
