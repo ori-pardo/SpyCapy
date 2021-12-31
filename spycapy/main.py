@@ -1,13 +1,25 @@
+from argparse import ArgumentParser
+
 from Spoofer import Spoofer
 
 
+def parse_args():
+    parser = ArgumentParser(prog="Spycapy")
+    parser.add_argument("-st", "--study-time", default=120, help="Time to study and learn the network.")
+    parser.add_argument("-t", "--timeout", default=300, help="Spoof and sniff timeout.")
+    parser.add_argument("-o", "--output-file", default="capture.pcap",
+                        help="Output pcap file to write captured packets to.")
+    parser.add_argument("targets", nargs="+", help="Spoofing targets.")
+    return parser.parse_args()
+
+
 def main():
-    spoofer = Spoofer(output_file=r"C:\temp\test.pcap")
-    spoofer.add_target("10.0.0.2")
-    spoofer.study_network(30)
-    print(spoofer.sniff_filter)
-    spoofer.run(300)
-    print("finished")
+    args = parse_args()
+    spoofer = Spoofer(output_file=args.output_file,
+                      study_time=int(args.study_time))
+    for target in args.targets:
+        spoofer.add_target(target)
+    spoofer.run(int(args.timeout) or None)
 
 
 if __name__ == '__main__':
