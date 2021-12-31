@@ -69,7 +69,7 @@ class Spoofer(ActiveNetworkEntity, ABC):
                                                                 target_ip=target,
                                                                 spoofed_mac=self.__mapper.resolve_ip_address(
                                                                     lan_entity) if is_cleanup else None))
-        scapy.sendp(packets, iface=self.interface, count=3, verbose=False)
+        scapy.sendp(packets, iface=self.interface, count=10, verbose=False)
 
     def _pre_sniff(self):
         logger.info(f"Spoofing once targets: {self._targets}")
