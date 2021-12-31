@@ -28,7 +28,7 @@ class ARPCachingNetworkEntity(NetworkEntity):
     def _reverse_query_arp_cache(self, mac: MACAddress) -> IPAddress:
         return {val: key for key, val in self._arp_cache.items()}.get(mac)
 
-    def fill_arp_cache(self, timeout: int = 90):
+    def study_network(self, timeout: int = 90):
         bpf = f"not ether src {self.mac} and " \
               f"not ether src {self._query_arp_cache(self.gateway)} and " \
               f"(arp or ip)"

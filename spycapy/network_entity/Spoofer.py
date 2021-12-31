@@ -13,10 +13,12 @@ from network_entity.ActiveNetworkEntity import ActiveNetworkEntity
 
 class Spoofer(ActiveNetworkEntity, ABC):
 
-    def __init__(self, interface: NetworkInterface = None, route: Route = None):
+    def __init__(self, interface: NetworkInterface = None, route: Route = None, output_file=None):
         super(Spoofer, self).__init__(interface=interface, route=route)
 
         self._targets: ARPCache = {}
+        self.__captured_packets: list[Packet] = []
+        self.__output_file = output_file
 
     def add_target(self, target_ip: IPAddress):
         logger.info(f"Adding target {target_ip} ...")
@@ -44,19 +46,29 @@ class Spoofer(ActiveNetworkEntity, ABC):
     @property
     def sniff_filter(self) -> str:
         targets_bpf = " or ".join((f"host {ip}" for ip in self._targets))
-        return f"({targets_bpf}) and ({ARP_REQUEST_BPF} or not (broadcast or multicast)) and not host {self.ip}"
+        return f"({targets_bpf}) and ({ARP_REQUEST_BPF} or not (broadcast or multicast)) and not host {self.ip} and not ether src {self.mac}"
 
     def _handle_sniffed_packet(self, packet: Packet):
         if packet.haslayer('ARP'):
             self.__handle_arp_requests(packet)
         else:
             self.__handle_misdirected_packet(packet)
+            if self.__output_file:
+                self.__captured_packets.append(packet)
 
     def _pre_sniff(self):
+        logger.info(f"Spoofing once targets: {self._targets.keys()}")
         self.spoof_once()
+        logger.info("Targets spoofed!")
 
     def _post_sniff(self):
+        logger.info(f"Cleaning up spoof of targets: {self._targets.keys()}")
         self.spoof_once()
+        logger.info("Targets despoofed!")
+        if self.__output_file:
+            logger.info(f"Saving sniffed packets to {self.__output_file}")
+            scapy.wrpcap(self.__output_file, self.__captured_packets)
+            logger.info(f"Sniffed packets saved to {self.__output_file}")
 
     def __build_spoofing_packet(self, spoofed_ip: IPAddress, target_ip: IPAddress,
                                 target_mac: MACAddress = None, spoofed_mac: MACAddress = None) -> scapy.packet.Packet:
@@ -101,7 +113,7 @@ class Spoofer(ActiveNetworkEntity, ABC):
         response = self.__build_spoofing_packet(spoofed_ip=recieved_packet.getlayer("ARP").pdst,
                                                 target_ip=recieved_packet.getlayer("ARP").psrc,
                                                 target_mac=recieved_packet.getlayer("ARP").hwsrc)
-        scapy.sendp(response, iface=self.interface, count=2)
+        scapy.sendp(response, iface=self.interface, count=10)
 
     @property
     def _mangle_filters(self):
