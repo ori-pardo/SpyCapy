@@ -26,11 +26,13 @@ class ActiveNetworkEntity(ARPCachingNetworkEntity):
 
     def run(self, timeout: int = None):
         self._pre_sniff()
-
-        logger.info(f"Starting active sniffer for {f'{timeout} seconds' if timeout else 'eternity'} ...")
-        scapy.sniff(filter=self.sniff_filter,
-                    prn=self._handle_sniffed_packet,
-                    timeout=timeout)
-        logger.info(f"Finished active sniffer!")
+        try:
+            logger.info(f"Starting active sniffer for {f'{timeout} seconds' if timeout else 'eternity'} ...")
+            scapy.sniff(filter=self.sniff_filter,
+                        prn=self._handle_sniffed_packet,
+                        timeout=timeout)
+            logger.info(f"Finished active sniffer!")
+        except KeyboardInterrupt:
+            logger.warning("Sniff cut abruptly by a keyboard interrupt")
 
         self._post_sniff()
