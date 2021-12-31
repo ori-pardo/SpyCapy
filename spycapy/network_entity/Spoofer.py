@@ -83,7 +83,7 @@ class Spoofer(ActiveNetworkEntity, ABC):
         else:
             dst_mac = self._query_arp_cache(next_hop)
 
-        return next_hop
+        return dst_mac
 
     def __handle_misdirected_packet(self, received_packet: Packet):
         """Forward a packet destined to its true destination."""
