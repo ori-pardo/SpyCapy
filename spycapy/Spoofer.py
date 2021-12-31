@@ -98,7 +98,7 @@ class Spoofer(ActiveNetworkEntity, ABC):
             iface=self.interface,
             timeout=15,
             prn=lambda p: self.__handle_arp_requests(p, is_cleanup=True))
-        logger.info("")
+        logger.info("Dynamic cleanup finished")
 
     def __build_spoofing_packet(self, spoofed_ip: IPAddress, target_ip: IPAddress, target_mac: MACAddress = None,
                                 spoofed_mac: MACAddress = None) -> scapy.packet.Packet:
