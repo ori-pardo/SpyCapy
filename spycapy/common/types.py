@@ -1,4 +1,5 @@
 IPAddress = str
 MACAddress = str
-ARPCache = dict[IPAddress, MACAddress]
-RoutingRecord = [str, IPAddress, IPAddress]
+BPFFilter = str
+AddressMap = dict[IPAddress, MACAddress]
+RoutingRecord = tuple[str, IPAddress, IPAddress]

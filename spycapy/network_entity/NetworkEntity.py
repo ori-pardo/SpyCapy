@@ -1,3 +1,7 @@
+"""
+Basic scapy network entity class.
+
+"""
 from abc import ABC
 
 from scapy import all as scapy
