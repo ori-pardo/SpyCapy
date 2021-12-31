@@ -12,7 +12,7 @@ class ActiveNetworkEntity(NetworkEntity):
 
     @property
     @abstractmethod
-    def sniff_filter(self) -> BPFFilter:
+    def _sniff_filter(self) -> BPFFilter:
         ...
 
     @abstractmethod
@@ -34,8 +34,8 @@ class ActiveNetworkEntity(NetworkEntity):
         self._pre_sniff()
         try:
             logger.info(f"Starting active sniffer for {f'{timeout} seconds' if timeout else 'eternity'} ...")
-            logger.debug(f"sniff filter: \"{self.sniff_filter}\"")
-            scapy.sniff(filter=self.sniff_filter,
+            logger.debug(f"sniff filter: \"{self._sniff_filter}\"")
+            scapy.sniff(filter=self._sniff_filter,
                         prn=self._handle_sniffed_packet,
                         timeout=timeout)
             logger.info(f"Finished active sniffer!")

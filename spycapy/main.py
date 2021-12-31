@@ -19,7 +19,7 @@ def main():
                       study_time=int(args.study_time))
     for target in args.targets:
         spoofer.add_target(target)
-    spoofer.run(int(args.timeout) or None)
+    spoofer.run(int(args.timeout))
 
 
 if __name__ == '__main__':
