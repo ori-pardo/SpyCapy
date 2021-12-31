@@ -3,9 +3,9 @@ from scapy import all as scapy
 from scapy.interfaces import NetworkInterface
 from scapy.route import Route
 
-from network_entity.NetworkEntity import NetworkEntity
 from common.types import IPAddress, MACAddress, ARPCache
 from common.utils import query_arp
+from network_entity.NetworkEntity import NetworkEntity
 
 
 class ARPCachingNetworkEntity(NetworkEntity):
