@@ -7,7 +7,7 @@ from scapy.route import Route
 
 from common.types import IPAddress, MACAddress, AddressMap, BPFFilter
 from common.utils import query_arp, extract_arp_record
-from network_entity.ActiveNetworkEntity import ActiveNetworkEntity
+from .ActiveNetworkEntity import ActiveNetworkEntity
 
 
 class LANMapper(ActiveNetworkEntity, ABC):

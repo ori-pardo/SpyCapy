@@ -96,7 +96,7 @@ class Spoofer(ActiveNetworkEntity, ABC):
         logger.info("Targets de-spoofed!")
 
     def __dynamic_cleanup(self):
-        logger.info("Dynamic cleanup for 30 seconds")
+        logger.info("Dynamic cleanup for 15 seconds")
         scapy.sniff(
             filter=f"({self.__targets_filter}) and {ARP_REQUEST_BPF} and not host {self.ip} and not ether src {self.mac}",
             iface=self.interface,

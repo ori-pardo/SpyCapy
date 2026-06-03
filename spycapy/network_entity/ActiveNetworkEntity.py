@@ -5,7 +5,7 @@ from scapy import all as scapy
 from scapy.packet import Packet
 
 from common.types import BPFFilter
-from network_entity.NetworkEntity import NetworkEntity
+from .NetworkEntity import NetworkEntity
 
 
 class ActiveNetworkEntity(NetworkEntity):
